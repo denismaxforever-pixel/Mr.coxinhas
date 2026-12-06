@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mr. Coxinha - Coxinha do Careca</title>
+  <meta name="description" content="Peça online os salgados do Mr. Coxinha em Macapá.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="voltar" href="index.html">← Início</a>
+    <div class="banner" id="banner"></div>
+    <div class="loja">
+      <div class="logo" id="logo"></div>
+      <div class="loja-info">
+        <h1 id="nome"></h1>
+        <p id="sub"></p>
+        <span class="status" id="status"></span>
+      </div>
+    </div>
+    <ul class="infos" id="infos"></ul>
+  </header>
+
+  <nav class="abas" id="abas" aria-label="Categorias"></nav>
+  <div class="busca"><input id="busca" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio"></div>
+
+  <main id="cardapio"></main>
+  <footer id="rodape"></footer>
+
+  <button class="barra-carrinho" id="barraCarrinho" hidden>
+    <span class="qtd" id="barraQtd">0</span>
+    <span>Ver sacola</span>
+    <strong id="barraTotal"></strong>
+  </button>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <section class="modal" id="modal" role="dialog" aria-modal="true" hidden></section>
+  <aside class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-label="Sua sacola" hidden></aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

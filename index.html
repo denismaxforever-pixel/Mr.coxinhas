@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mr. Coxinha - Coxinha do Careca | Salgados em Afuá</title>
+  <meta name="description" content="Crocante por fora, recheio generoso por dentro! Peça online os salgados do Mr. Coxinha, em Afuá-PA.">
+  <meta property="og:title" content="Mr. Coxinha - Coxinha do Careca">
+  <meta property="og:description" content="Crocante por fora, recheio generoso por dentro! Peça online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="cab">
+    <div class="cab-in">
+      <a class="marca" href="#inicio"><span class="marca-logo" id="logo">🍗</span><span id="nomeCab">Mr. Coxinha</span></a>
+      <nav class="menu" aria-label="Menu">
+        <a href="#combos">Combos</a><a href="#salgados">Salgados</a><a href="#como">Como pedir</a><a href="#onde">Onde estamos</a>
+      </nav>
+      <a class="btn" href="cardapio.html">Pedir agora</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-in">
+        <div>
+          <span class="status" id="status">Carregando...</span>
+          <h1>Crocante por fora, <em>recheio generoso</em> por dentro!</h1>
+          <p>Escolha seus salgados, envie o pedido pelo WhatsApp e a gente confirma com você.</p>
+          <div class="hero-btns">
+            <a class="btn grande" href="cardapio.html">Fazer meu pedido</a>
+            <a class="btn grande contorno" id="zapHero" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-img" id="heroImg"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="combos" hidden>
+      <div class="sec-in">
+        <h2>Combos <span>mais pedidos</span></h2>
+        <p class="sub">Escolha o combo ideal e peça em poucos toques.</p>
+        <div class="grade" id="gradeCombos"></div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="salgados" hidden>
+      <div class="sec-in">
+        <h2>Nossos <span>salgados</span></h2>
+        <p class="sub">Alguns dos favoritos da casa. No cardápio completo tem muito mais.</p>
+        <div class="grade" id="gradeSalgados"></div>
+        <p style="margin-top:24px"><a class="btn grande" href="cardapio.html">Ver cardápio completo</a></p>
+      </div>
+    </section>
+
+    <section class="sec" id="como">
+      <div class="sec-in">
+        <h2>Como <span>pedir</span></h2>
+        <div class="passos">
+          <div class="passo"><b>1</b><h3>Escolha</h3><p>Abra o cardápio e toque nos salgados que você quiser.</p></div>
+          <div class="passo"><b>2</b><h3>Informe os dados</h3><p>Entrega ou retirada, endereço e forma de pagamento.</p></div>
+          <div class="passo"><b>3</b><h3>Envie e pronto</h3><p>O pedido chega no nosso WhatsApp e confirmamos o valor e o tempo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa">
+      <h2>Precisa de salgados para uma festa ou evento?</h2>
+      <p>Faça sua encomenda com antecedência e fale direto com a gente.</p>
+      <a class="btn grande" id="zapFesta" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
+    </section>
+
+    <section class="sec alt" id="onde">
+      <div class="sec-in">
+        <h2>Onde <span>estamos</span></h2>
+        <div class="info-grid">
+          <div class="info"><h3>Endereço</h3><p id="end"></p><a class="btn peq contorno" id="mapa" target="_blank" rel="noopener">Abrir no mapa</a></div>
+          <div class="info"><h3>Horário</h3><ul id="horarios"></ul></div>
+          <div class="info"><h3>Entrega e retirada</h3><ul id="entrega"></ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong id="nomeRod"></strong>
+    <p id="rodEnd"></p>
+    <p>WhatsApp: <a id="rodZap" target="_blank" rel="noopener"></a></p>
+    <p id="copy"></p>
+  </footer>
+
+  <a class="zap-flutuante" id="zapFlut" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">💬</a>
+  <script src="config.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
