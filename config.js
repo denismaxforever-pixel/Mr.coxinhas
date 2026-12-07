@@ -14,12 +14,12 @@ const LOJA = {
   nome: "Mr. Coxinha",
   subtitulo: "Coxinha do Careca",
   whatsapp: "5596991211736",       // 55 + DDD + número, só números. Os pedidos chegam neste WhatsApp.
-  endereco: "Av. Principal, nº 2196 - Centro, Afuá-PA",
+  endereco: "Av. 7 de Setembro, nº 2186 - Centro, Santana-AP",
   logo: "img/logo.png",            // troque o arquivo dentro da pasta img para mudar a logo
   banner: "img/capa.jpg",          // foto de capa (também dentro da pasta img)
   pedidoMinimo: 15,                // em R$ (0 = sem pedido mínimo)
-  tempoEntrega: "30 - 50 min",
-  tempoRetirada: "15 - 25 min",
+  tempoEntrega: "30 - 60 min",
+  tempoRetirada: "30 - 60 min",
   aceitaEntrega: true,             // true = sim, false = não
   aceitaRetirada: true,
   chavePix: "",                    // se preencher, aparece para o cliente quando escolher Pix
@@ -34,13 +34,13 @@ const LOJA = {
   // Horário de funcionamento. 0 = domingo, 1 = segunda ... 6 = sábado.
   // Use null no dia em que a loja não abre. EDITE com os horários reais (estes são exemplos).
   horarios: {
-    0: ["15:00", "22:00"],
-    1: ["15:00", "22:00"],
-    2: ["15:00", "22:00"],
-    3: ["15:00", "22:00"],
-    4: ["15:00", "22:00"],
-    5: ["15:00", "22:00"],
-    6: ["15:00", "22:00"],
+    0: ["08:00", "22:00"],
+    1: ["08:00", "22:00"],
+    2: ["08:00", "22:00"],
+    3: ["08:00", "22:00"],
+    4: ["08:00", "22:00"],
+    5: ["08:00", "22:00"],
+    6: ["08:00", "22:00"],
   },
 
   fecharAgora: false,              // true = fecha a loja na hora (ex: acabou o estoque)
@@ -75,33 +75,25 @@ const CARDAPIO = [
   {
     categoria: "Salgados fritos",
     itens: [
-      { id: "cox-frango", nome: "Coxinha de Frango", descricao: "Massa leve e crocante, recheio de frango desfiado temperado.", preco: 7, emoji: " ", foto: "img/combo.jpeg", adicionais: MOLHOS },
-      { id: "cox-catupiry", nome: "Coxinha de Frango com Catupiry", descricao: "O clássico cremoso: frango desfiado com Catupiry.", preco: 8, emoji: "", foto: "img/coxinha.jpeg", adicionais: MOLHOS },
-      { id: "risole", nome: "Mini Risole de Presunto e Queijo", descricao: "Massa crocante com presunto e queijo derretido.", preco: 6.5, emoji: "🥟", foto: "img/travesseiro.jpeg", adicionais: MOLHOS },
-      { id: "kibe", nome: "Enroladinho de Salsicha", descricao: "Trigo e salsicha, frito na hora.", preco: 6.5, emoji: "🥟", foto: "img/salsicha.jpeg", adicionais: MOLHOS },
-      { id: "bolinha-queijo", nome: "Bolinha de Queijo", descricao: "Crocante por fora, queijo cremoso por dentro.", preco: 6, emoji: "🧀", foto: "", adicionais: MOLHOS },
+      { id: "cox-frango", nome: " mini Coxinhas de Frango", descricao: "Massa leve e crocante, recheio de frango desfiado temperado.", preco: 7.5, emoji: " ", foto: "img/combo.jpeg", adicionais: MOLHOS },
+      { id: "risole", nome: " Mini Risole de Presunto e Queijo", descricao: "Massa crocante com presunto e queijo derretido.", preco: 7.5, emoji: "🥟", foto: "img/travesseiro.jpeg", adicionais: MOLHOS },
+      { id: "kibe", nome: " Mini Enroladinho de Salsicha", descricao: "Trigo e salsicha, frito na hora.", preco: 7.5, emoji: "🥟", foto: "img/salsicha.jpeg", adicionais: MOLHOS },
+    
     ],
   },
-  {
-    categoria: "Salgados assados",
-    itens: [
-      { id: "enroladinho", nome: "Enroladinho de Salsicha", descricao: "Salsicha envolvida em massa macia, assado na hora.", preco: 5.5, emoji: "🌭", foto: "" },
-      { id: "esfiha", nome: "Esfiha de Carne", descricao: "Massa fofinha com carne moída temperada.", preco: 6, emoji: "🥙", foto: "" },
-      { id: "empada", nome: "Empada de Frango", descricao: "Massa amanteigada com recheio cremoso de frango.", preco: 7, emoji: "🥧", foto: "" },
-    ],
-  },
+
   {
     categoria: "Combos e festa",
     itens: [
-      { id: "combo-10", nome: "Combo 10 Salgados", descricao: "10 salgados sortidos (coxinha, risole, kibe e bolinha de queijo).", preco: 59.9, precoAntigo: 68, emoji: "🎉", foto: "" },
-      { id: "mini-50", nome: "50 Mini Salgados", descricao: "Mini salgados sortidos, ótimo para reuniões.", preco: 42, emoji: "🥳", foto: "" },
-      { id: "mini-100", nome: "Cento de Mini Salgados", descricao: "100 mini salgados sortidos para festas. Encomende com antecedência.", preco: 79.9, emoji: "🎂", foto: "" },
+      { id: "mini-100", nome: " 100 mini Salgados", descricao: "100 mini salgados sortidos (coxinha, risole, kibe e bolinha de queijo).", preco: 50, precoAntigo: 60, emoji: "🎉", foto: "img/centosalgados.jpeg" },
+      { id: "mini-50", nome: "50 Mini Salgados", descricao: "Mini salgados sortidos, ótimo para reuniões.", preco: 25, emoji: "🥳", foto: "img/salgados25.jpeg" },
+      { id: "mini-25", nome: "25 Mini Salgados", descricao: "25 mini salgados sortidos. Encomende com antecedência.", preco: 12.5, emoji: "🥳", foto: "img/combo.jpeg" },
     ],
   },
   {
     categoria: "Bebidas",
     itens: [
-      { id: "refri-lata", nome: "Refrigerante Lata 350ml", descricao: "Informe o sabor nas observações.", preco: 6, emoji: "🥤", foto: "" },
+      { id: "refri-lata", nome: "Refrigerante Lata 350ml", descricao: "Informe o sabor nas observações.", preco: 6, emoji: " ", foto: "img/refri.jpeg" },
       { id: "refri-2l", nome: "Refrigerante 2 Litros", descricao: "Informe o sabor nas observações.", preco: 14, emoji: "🧃", foto: "" },
       { id: "suco-cupuacu", nome: "Suco de Cupuaçu 500ml", descricao: "Polpa natural, gelado.", preco: 9, emoji: "🍹", foto: "" },
       { id: "agua", nome: "Água Mineral 500ml", descricao: "Sem gás.", preco: 3, emoji: "💧", foto: "" },
