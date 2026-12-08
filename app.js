@@ -25,6 +25,8 @@ function aberto() {
   const [a, f] = h.map(t => { const [x, y] = t.split(":"); return +x * 60 + +y; });
   return f > a ? min >= a && min < f : min >= a || min < f;
 }
+/* Pode fazer pedido pelo site agora? (24h quando pedidosSempre = true) */
+function pedidosAbertos() { return !LOJA.fecharAgora && (LOJA.pedidosSempre || aberto()); }
 
 /* ---------- Topo ---------- */
 function renderTopo() {
@@ -33,9 +35,12 @@ function renderTopo() {
   $("#logo").innerHTML = LOJA.logo ? `<img src="${esc(LOJA.logo)}" alt="Logo ${esc(LOJA.nome)}">` : "🍗";
   $("#nome").textContent = LOJA.nome;
   $("#sub").textContent = LOJA.subtitulo;
-  const st = $("#status"), h = horarioHoje();
-  st.className = "status" + (aberto() ? "" : " fechado");
-  st.textContent = aberto() ? `Aberto agora${h ? " · fecha às " + h[1] : ""}` : (h && !LOJA.fecharAgora ? `Fechado · abre às ${h[0]}` : "Fechado hoje");
+  const st = $("#status"), h = horarioHoje(), ab = aberto(), av = $("#avisoHorario");
+  st.className = "status" + (ab ? "" : " fechado");
+  if (LOJA.fecharAgora) st.textContent = "Fechado no momento";
+  else if (ab) st.textContent = `Loja aberta agora${h ? " · fecha às " + h[1] : ""}`;
+  else st.textContent = h ? `Loja fechada · abre às ${h[0]}` : "Loja fechada hoje";
+  if (av) { av.textContent = LOJA.avisoForaHorario || ""; av.hidden = ab || !pedidosAbertos(); }
   const infos = [];
   if (LOJA.pedidoMinimo) infos.push(`Pedido mínimo <b>${brl(LOJA.pedidoMinimo)}</b>`);
   if (LOJA.aceitaEntrega) infos.push(`Entrega <b>${esc(LOJA.tempoEntrega)}</b>`);
@@ -130,6 +135,7 @@ function abrirSacola() {
     <div class="corpo">
       <div id="lista"></div>
       <div class="resumo" id="resumo"></div>
+      ${pedidosAbertos() && !aberto() ? `<div class="nota">${esc(LOJA.avisoForaHorario || "")}</div>` : ""}
       <div class="form">
         <h3>Como você quer receber?</h3>
         <div class="tipos">
@@ -189,7 +195,7 @@ $("#gaveta").addEventListener("change", e => { if (e.target.id === "pag") atuali
 function enviarPedido() {
   const v = id => ($(id)?.value || "").trim();
   const aviso = m => { $("#aviso").textContent = m; };
-  if (!aberto()) return aviso("A loja está fechada no momento. Volte no horário de funcionamento.");
+  if (!pedidosAbertos()) return aviso(LOJA.fecharAgora ? "A loja não está recebendo pedidos no momento. Tente mais tarde." : "A loja está fechada no momento. Volte no horário de funcionamento.");
   if (LOJA.pedidoMinimo && subtotal() < LOJA.pedidoMinimo) return aviso(`O pedido mínimo é ${brl(LOJA.pedidoMinimo)}.`);
   if (!v("#cNome")) return aviso("Informe seu nome.");
   if (v("#cTel").replace(/\D/g, "").length < 10) return aviso("Informe um telefone válido com DDD.");
@@ -198,9 +204,12 @@ function enviarPedido() {
   cliente = { nome: v("#cNome"), tel: v("#cTel"), bairro: v("#bairro"), rua: v("#rua"), ref: v("#ref") };
   salvarLS(CHAVE_CLIENTE, cliente);
 
+  const agendado = !aberto();
   const taxa = taxaAtual(), total = subtotal() + taxa, pag = v("#pag"), numero = Math.floor(1000 + Math.random() * 9000);
-  const L = [`*Novo pedido #${numero} - ${LOJA.nome}*`, "", `*Cliente:* ${cliente.nome}`, `*Telefone:* ${cliente.tel}`,
-    `*Tipo:* ${tipo === "entrega" ? "Entrega" : "Retirada na loja"}`];
+  const L = [`*Novo pedido #${numero} - ${LOJA.nome}*`];
+  if (agendado) L.push("*PEDIDO AGENDADO* (feito com a loja fechada, confirmar quando abrir)");
+  L.push("", `*Cliente:* ${cliente.nome}`, `*Telefone:* ${cliente.tel}`,
+    `*Tipo:* ${tipo === "entrega" ? "Entrega" : "Retirada na loja"}`);
   if (tipo === "entrega") L.push(`*Endereço:* ${cliente.rua} - ${cliente.bairro}${cliente.ref ? ` (${cliente.ref})` : ""}`);
   L.push("", "*Itens:*");
   carrinho.forEach(c => {
@@ -213,7 +222,8 @@ function enviarPedido() {
   L.push(`*Total: ${brl(total)}*`, "", `*Pagamento:* ${pag}${pag === "Dinheiro" && v("#troco") ? ` (troco para R$ ${v("#troco")})` : ""}`);
 
   window.open(`https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(L.join("\n"))}`, "_blank");
-  carrinho = []; salvarCarrinho(); fecharTudo(); toast("Pedido enviado! Aguarde a confirmação no WhatsApp.");
+  carrinho = []; salvarCarrinho(); fecharTudo();
+  toast(agendado ? "Pedido agendado! Vamos confirmar quando a loja abrir." : "Pedido enviado! Aguarde a confirmação no WhatsApp.");
 }
 
 /* ---------- Utilidades ---------- */

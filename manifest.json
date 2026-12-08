@@ -1,0 +1,15 @@
+{
+  "name": "Mr. Coxinha - Coxinha do Careca",
+  "short_name": "Mr. Coxinha",
+  "description": "Peça online os salgados do Mr. Coxinha, em Santana-AP.",
+  "start_url": "cardapio.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFBF0",
+  "theme_color": "#D42A1B",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

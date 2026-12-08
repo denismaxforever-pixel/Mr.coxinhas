@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#D42A1B">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
 </head>
 <body>
   <header class="cab">
@@ -30,6 +33,7 @@
           <span class="status" id="status">Carregando...</span>
           <h1>Crocante por fora, <em>recheio generoso</em> por dentro!</h1>
           <p>Escolha seus salgados, envie o pedido pelo WhatsApp e a gente confirma com você.</p>
+          <p class="aviso-horario" id="avisoHorario" hidden></p>
           <div class="hero-btns">
             <a class="btn grande" href="cardapio.html">Fazer meu pedido</a>
             <a class="btn grande contorno" id="zapHero" target="_blank" rel="noopener">Chamar no WhatsApp</a>
@@ -95,5 +99,6 @@
   <a class="zap-flutuante" id="zapFlut" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">💬</a>
   <script src="config.js"></script>
   <script src="site.js"></script>
+  <script src="pwa.js"></script>
 </body>
 </html>

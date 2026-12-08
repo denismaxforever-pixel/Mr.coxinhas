@@ -27,6 +27,17 @@ function linhasHorario() {
   return v.map((h, i) => `${DIAS[i]}: ${h ? `${h[0]} às ${h[1]}` : "fechado"}`);
 }
 
+function pedidosAbertos() { return !LOJA.fecharAgora && (LOJA.pedidosSempre || aberto()); }
+
+function atualizarStatus() {
+  const h = horarioHoje(), ab = aberto(), st = $("#status"), av = $("#avisoHorario");
+  st.className = "status" + (ab ? "" : " fechado");
+  if (LOJA.fecharAgora) st.textContent = "Fechado no momento";
+  else if (ab) st.textContent = `Loja aberta agora · fecha às ${h[1]}`;
+  else st.textContent = h ? `Loja fechada · abre às ${h[0]}` : "Loja fechada hoje";
+  if (av) { av.textContent = LOJA.avisoForaHorario || ""; av.hidden = ab || !pedidosAbertos(); }
+}
+
 const card = (p, rotulo) => `
   <article class="card ${p.esgotado ? "esg" : ""}">
     <div class="card-img">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">` : esc(p.emoji || "🍗")}</div>
@@ -38,13 +49,10 @@ const card = (p, rotulo) => `
 
 function render() {
   const zap = msg => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(msg)}`;
-  const h = horarioHoje(), ab = aberto();
 
   $("#logo").innerHTML = LOJA.logo ? `<img src="${esc(LOJA.logo)}" alt="">` : "🍗";
   $("#nomeCab").textContent = LOJA.nome;
-  const st = $("#status");
-  st.className = "status" + (ab ? "" : " fechado");
-  st.textContent = ab ? `Aberto agora · fecha às ${h[1]}` : (h && !LOJA.fecharAgora ? `Fechado · abre às ${h[0]}` : "Fechado hoje");
+  atualizarStatus();
 
   $("#heroImg").innerHTML = LOJA.banner
     ? `<img src="${esc(LOJA.banner)}" alt="Fachada do ${esc(LOJA.nome)}">`
@@ -62,7 +70,9 @@ function render() {
 
   $("#end").textContent = LOJA.endereco;
   $("#mapa").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(LOJA.endereco)}`;
-  $("#horarios").innerHTML = linhasHorario().map(l => `<li>${esc(l)}</li>`).join("");
+  const linhas = linhasHorario();
+  if (LOJA.pedidosSempre && !LOJA.fecharAgora) linhas.push("Pedidos pelo site: 24 horas");
+  $("#horarios").innerHTML = linhas.map(l => `<li>${esc(l)}</li>`).join("");
 
   const ent = [];
   if (LOJA.aceitaEntrega) {
@@ -81,4 +91,4 @@ function render() {
 }
 
 render();
-setInterval(() => { const h = horarioHoje(), ab = aberto(), st = $("#status"); st.className = "status" + (ab ? "" : " fechado"); st.textContent = ab ? `Aberto agora · fecha às ${h[1]}` : (h && !LOJA.fecharAgora ? `Fechado · abre às ${h[0]}` : "Fechado hoje"); }, 60000);
+setInterval(atualizarStatus, 60000);
