@@ -16,7 +16,7 @@ const LOJA = {
   whatsapp: "5596991211736",       // 55 + DDD + número, só números. Os pedidos chegam neste WhatsApp.
   endereco: "Av. 7 de Setembro, nº 2186 - Centro, Santana-AP",
   logo: "img/logo.png",            // troque o arquivo dentro da pasta img para mudar a logo
-  banner: "img/capa.jpg",          // foto de capa (também dentro da pasta img)
+  banner: "img/capa.jpeg",          // foto de capa (também dentro da pasta img)
   pedidoMinimo: 15,                // em R$ (0 = sem pedido mínimo)
   tempoEntrega: "30 - 60 min",
   tempoRetirada: "30 - 60 min",
@@ -75,17 +75,17 @@ const CARDAPIO = [
   {
     categoria: "Salgados fritos",
     itens: [
-      { id: "cox-frango", nome: " mini Coxinhas de Frango", descricao: "Massa leve e crocante, recheio de frango desfiado temperado.", preco: 7.5, emoji: " ", foto: "img/combo.jpeg", adicionais: MOLHOS },
-      { id: "risole", nome: " Mini Risole de Presunto e Queijo", descricao: "Massa crocante com presunto e queijo derretido.", preco: 7.5, emoji: "🥟", foto: "img/travesseiro.jpeg", adicionais: MOLHOS },
-      { id: "kibe", nome: " Mini Enroladinho de Salsicha", descricao: "Trigo e salsicha, frito na hora.", preco: 7.5, emoji: "🥟", foto: "img/salsicha.jpeg", adicionais: MOLHOS },
+      { id: "cox-frango", nome: " Mini Coxinhas de Frango", descricao: "Massa leve e crocante, recheio de frango desfiado temperado.", preco: 7.5, descricao: "15 unidades ", foto: "img/combo.jpeg", adicionais: MOLHOS },
+      { id: "risole", nome: " Mini Risole de Presunto e Queijo", descricao: "Massa crocante com presunto e queijo derretido.", preco: 7.5, descricao: "15 unidades ", foto: "img/travesseiro.jpeg", adicionais: MOLHOS },
+      { id: "kibe", nome: " Mini Enroladinho de Salsicha", descricao: "Trigo e salsicha, frito na hora.", preco: 7.5, descricao: "15 unidades ", foto: "img/salsicha.jpeg", adicionais: MOLHOS },
     
     ],
   },
 
   {
-    categoria: "Combos e festa",
+    categoria: "kits de salgados",
     itens: [
-      { id: "mini-100", nome: " 100 mini Salgados", descricao: "100 mini salgados sortidos (coxinha, risole, kibe e bolinha de queijo).", preco: 50, precoAntigo: 60, emoji: "🎉", foto: "img/centosalgados.jpeg" },
+      { id: "mini-100", nome: " 100 Mini Salgados", descricao: "Mini salgados sortidos (coxinha, risole, kibe e bolinha de queijo).", preco: 50, precoAntigo: 60, emoji: "🎉", foto: "img/centosalgados.jpeg" },
       { id: "mini-50", nome: "50 Mini Salgados", descricao: "Mini salgados sortidos, ótimo para reuniões.", preco: 25, emoji: "🥳", foto: "img/salgados25.jpeg" },
       { id: "mini-25", nome: "25 Mini Salgados", descricao: "25 mini salgados sortidos. Encomende com antecedência.", preco: 12.5, emoji: "🥳", foto: "img/combo.jpeg" },
     ],
